@@ -12,6 +12,9 @@ router.use('/results', require('./results.routes'));
 // From here on, req.user says who is calling (or null).
 router.use(currentUser);
 
+// Week 12: accounts and login.
+router.use('/auth', require('./auth.routes'));
+
 // Mount your modules here, one line each.
 router.use('/question-sets', require('./question-set.routes'));
 router.use('/sessions', require('./session.routes'));
