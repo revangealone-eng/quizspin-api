@@ -11,3 +11,8 @@ Thumbs.db
 
 # logs
 *.log
+
+# Week 12: test coverage reports and uploaded pictures (keep the empty folders)
+coverage/
+uploads/*/*
+!uploads/*/.gitkeep
