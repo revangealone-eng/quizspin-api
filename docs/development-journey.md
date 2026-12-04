@@ -1,19 +1,20 @@
-# Development journey: [your game title] API
+# Development journey: QuizSpin API
 
-Student: [your name] · Section: [3-1 or 3-2] · Group: [group name]
+Student: Revan Gealone · Section: 3-1 · Group: Group 7
 
 One entry per milestone, written the week you did it. Newest at the bottom.
 
 ## M1 · Accounts, passwords and tokens
-- Dates worked: [e.g. Nov 4 to Nov 7, 2026] · Time spent: [hours]
-- Goal: [one sentence]
-- What I built: [files and endpoints]
-- Evidence: [pull request link] · [two or three commit hashes]
-- Problem I hit: [the error or wrong behaviour]
+- Dates worked: [e.g. Dec 2 to Dec 4, 2026] · Time spent: [hours]
+- Goal: Add real accounts so every request is made by a logged-in user, not by an X-Demo-User header.
+- What I built: a migration that uppercases roles and allows ADMIN; POST /auth/register, POST /auth/login and GET /auth/me; a demo-passwords seeder; a Postman collection that logs in and sends a bearer token; POST /sessions/:code/answers.
+- Evidence: [pull request link] · 338c33f · cd036de · 2f4daa0 · 99558f5
+- Problem I hit: [in your own words, for example: token.js read env.jwt.secret but my env.js exported jwtSecret, so login would have crashed]
 - How I solved it: [what you tried, what worked, where you found the answer]
-- Decision I made and why: [a rule, a limit or a name, and its cost]
-- Changes to my design set: [ERD, data dictionary or endpoint table changes, or "none"]
-- What I would explain to a classmate: [one idea, in your own words]
+- Decision I made and why: [for example: a wrong password and an unknown school ID give the same 401, so nobody can find which accounts exist]
+- Changes to my design set: [the users table now has password_hash and roles PLAYER, HOST, ADMIN, or "none"]
+- What I would explain to a classmate: [one idea from the Learn box, in your own words]
+- AI tools: [say what you used an AI assistant for, and that you can explain every line]
 
 ## M2 · The question bank
 
