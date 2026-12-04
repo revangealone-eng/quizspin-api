@@ -1,5 +1,9 @@
+const fs = require('fs/promises');
+const path = require('path');
 const questionSetRepository = require('../repositories/question-set.repository');
 const { notFound, forbidden } = require('../errors/app-error');
+
+const COVERS = path.join(__dirname, '..', '..', 'uploads', 'covers');
 
 async function findOrFail(id, withQuestions = false) {
   const questionSet = withQuestions
@@ -50,4 +54,27 @@ async function remove(id, user) {
   await questionSetRepository.remove(questionSet);
 }
 
-module.exports = { findOrFail, isOwner, list, get, create, update, remove };
+async function deleteFile(name) {
+  if (name) await fs.unlink(path.join(COVERS, name)).catch(() => {});
+}
+
+// Rule: only the owner may set the cover. multer already saved the file before
+// this runs, so when the request is refused we delete that file again.
+async function uploadCover(id, file, user) {
+  let questionSet;
+  try {
+    questionSet = await findOrFail(id);
+    if (!isOwner(questionSet, user)) {
+      throw forbidden('This question set belongs to another host.');
+    }
+  } catch (error) {
+    await deleteFile(file.filename);
+    throw error;
+  }
+  const oldCover = questionSet.cover;
+  const saved = await questionSetRepository.update(questionSet, { cover: file.filename });
+  await deleteFile(oldCover);   // one cover per set: the old picture goes away
+  return saved;
+}
+
+module.exports = { findOrFail, isOwner, list, get, create, update, remove, uploadCover }; 

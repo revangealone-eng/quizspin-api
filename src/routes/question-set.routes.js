@@ -5,6 +5,7 @@ const rules = require('../validators/question-set.validator');
 const questionRules = require('../validators/question.validator');
 const validate = require('../middlewares/validate');
 const requireUser = require('../middlewares/require-user');
+const uploadCover = require('../middlewares/upload-cover');
 
 const router = Router();
 
@@ -15,6 +16,9 @@ router.post('/', rules.createRules, validate, controller.create);
 router.get('/:id', rules.getRules, validate, controller.get);
 router.patch('/:id', rules.updateRules, validate, controller.update);
 router.delete('/:id', rules.idParam, validate, controller.remove);
+
+// One cover picture per set (multipart/form-data, field "cover").
+router.put('/:id/cover', rules.idParam, validate, uploadCover, controller.uploadCover);
 
 // The questions of a set live under its URL.
 router.get('/:id/questions', questionRules.listRules, validate, questionController.list);
