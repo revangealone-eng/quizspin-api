@@ -1,11 +1,12 @@
 // Accounts: register and login. The rules live here, not in the controller.
+const jwt = require('jsonwebtoken');
 const userRepository = require('../repositories/user.repository');
 const password = require('../security/password');
 const token = require('../security/token');
-const { badRequest, unauthorized, conflict } = require('../errors/app-error');
+const { unauthorized, conflict } = require('../errors/app-error');
 
-// Never send the password hash back.
-function publicUser(user) {
+// toJson: the only shape of an account that leaves the API. No hash, ever.
+function toJson(user) {
   return {
     user_id: user.user_id,
     school_id: user.school_id,
@@ -15,49 +16,38 @@ function publicUser(user) {
   };
 }
 
-function requireText(value, name) {
-  if (typeof value !== 'string' || value.trim() === '') {
-    throw badRequest('VALIDATION_ERROR', `${name} is required.`);
-  }
-  return value.trim();
-}
-
-async function register(body = {}) {
-  const schoolId = requireText(body.school_id, 'school_id');
-  const fullName = requireText(body.full_name, 'full_name');
-  const email = requireText(body.email, 'email');
-  if (typeof body.password !== 'string' || body.password.length < 8) {
-    throw badRequest('VALIDATION_ERROR', 'password must be at least 8 characters.');
-  }
-
-  if (await userRepository.findBySchoolId(schoolId)) {
+async function register(data) {
+  if (await userRepository.findBySchoolId(data.school_id)) {
     throw conflict('SCHOOL_ID_TAKEN', 'An account with this school ID already exists.');
   }
+  if (await userRepository.findByEmail(data.email)) {
+    throw conflict('EMAIL_TAKEN', 'An account with this email already exists.');
+  }
 
-  // The role is ALWAYS PLAYER here, even if the body asks for ADMIN.
+  // The role is ALWAYS PLAYER here.
   const user = await userRepository.create({
-    school_id: schoolId,
-    full_name: fullName,
-    email,
+    school_id: data.school_id,
+    full_name: data.full_name,
+    email: data.email,
     role: 'PLAYER',
-    password_hash: await password.hash(body.password),
+    password_hash: await password.hash(data.password),
   });
-  return publicUser(user);
+  return toJson(user);
 }
 
-async function login(body = {}) {
-  const schoolId = typeof body.school_id === 'string' ? body.school_id.trim() : '';
-  const plain = typeof body.password === 'string' ? body.password : '';
-
-  const user = schoolId ? await userRepository.findForLogin(schoolId) : null;
-  // matches() also runs for a missing account, so both cases take the same time.
-  const ok = await password.matches(plain, user ? user.password_hash : null);
+async function login(data) {
+  const user = await userRepository.findForLogin(data.school_id);
+  // matches() also runs for a missing account, so both failures take the same time.
+  const ok = await password.matches(data.password, user ? user.password_hash : null);
 
   // One message for "no such school ID" and "wrong password".
   if (!user || !ok) {
     throw unauthorized('School ID or password is wrong.', 'INVALID_CREDENTIALS');
   }
-  return { token: token.issue(user), user: publicUser(user) };
+
+  const signed = token.issue(user);
+  const { iat, exp } = jwt.decode(signed);
+  return { token: signed, token_type: 'Bearer', expires_in: exp - iat, user: toJson(user) };
 }
 
-module.exports = { register, login, publicUser };   
+module.exports = { register, login, toJson };
