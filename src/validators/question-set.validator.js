@@ -1,4 +1,5 @@
-const { body, param } = require('express-validator');
+const { body, param, query } = require('express-validator');
+const { pageRules, sortRules } = require('./list.validator');
 
 const idParam = param('id')
   .isInt({ min: 1 }).withMessage('id must be a positive whole number')
@@ -21,6 +22,20 @@ const description = () => body('description')       // description TEXT, may be 
 
 const createRules = [title(), description()];
 
+// GET /question-sets?page=2&limit=10&q=library&sort=title&order=desc
+const listRules = [
+  ...pageRules,
+  ...sortRules(['question_set_id', 'title', 'created_at']),
+  query('q').optional().isString().bail().trim().isLength({ max: 100 })
+    .withMessage('q must be at most 100 characters long'),
+];
+
+// GET /question-sets/:id?include=questions
+const getRules = [
+  idParam,
+  query('include').optional().isIn(['questions']).withMessage('include may only be: questions'),
+];
+
 // PATCH changes only what is sent: every field is optional, but not all of them at once.
 const updateRules = [
   idParam,
@@ -35,4 +50,4 @@ const updateRules = [
   }),
 ];
 
-module.exports = { idParam, createRules, updateRules };
+module.exports = { idParam, createRules, listRules, getRules, updateRules };
