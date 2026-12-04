@@ -96,3 +96,12 @@ A player completed the game if they answered every question in the question set.
 | npm run db:check | Counts the rows in every table |
 | npm run db:reset | Empties the database, rebuilds every table and reloads the seed data |
 | npm run check | Runs the same automatic check that GitHub runs after every push |
+## Demo accounts
+
+Every demo account uses the password `Password123!`. They exist only on your own computer.
+
+| School ID | Role |
+|---|---|
+| 2099-0001 | HOST |
+| 2099-0002 to 2099-0006 | PLAYER |
+| 2099-0008 | ADMIN |
