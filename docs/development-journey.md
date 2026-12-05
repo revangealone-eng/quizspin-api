@@ -29,6 +29,16 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - AI tools: I used an AI assistant to help write the question code, the cover upload and the Postman requests, and to read results. I ran every command myself and I read each file so I can explain it.
 
 ## M3 · Gameplay
+- Dates worked: Dec 5, 2026 · Time spent: 5 hours
+- Goal: Make the game playable from start to finish, with the server deciding the current question, the time and the score.
+- What I built: a migration adding current_position and question_started_at to game_sessions; the active status now starts at question 1 and starts the clock; PATCH /sessions/:code also accepts current_position (409 NOT_NEXT_QUESTION and NO_MORE_QUESTIONS); GET /sessions/:code/question, which never sends the correct choice; a reworked POST /sessions/:code/answers; a pointsFor function in src/utils/scoring.js; GET /sessions/:code/leaderboard; and a Postman folder that plays a whole game. The collection now has 97 requests.
+- Evidence: https://github.com/revangealone-eng/quizspin-api/pull/6 · 40e7de6 · faa7cd3
+- Problem I hit: The early answers route I made in M1 let a player answer any question with flat points, and the server did not know which question the game was on. It could not measure time or follow the module's rules.
+- How I solved it: I added current_position and question_started_at to the session, so the server always knows the current question and when it started. Then I rewrote the answer service to check, in order: the game is active, the player joined, it is the current question, the choice exists, and the question was not answered yet. I also replaced the old Postman folder, because it answered questions 1, 2 and 3 without moving on, which the server now refuses.
+- Decision I made and why: The server measures the time and scores the answer, because anything a client sends can be edited. The score is round(points x (1 - elapsed / (2 x 20 s))) with a 20 second limit. A late answer is saved with 0 points, so a slow player can still complete the game. The cost is that a player can run out the clock on purpose and earn nothing. Questions are ordered by question_id, because my questions table has no position column.
+- Changes to my design set: game_sessions has two new columns. PATCH /sessions/:code now accepts current_position. POST /sessions/:code/answers changed from my first version: the server now checks the current question, times it and scores it. GET /sessions/:code/question and GET /sessions/:code/leaderboard are new endpoints. Nothing was dropped.
+- What I would explain to a classmate: The server decides time and score, never the client, because a client can send any number it likes. Ties share a rank, so scores of 30, 20, 20 and 10 get ranks 1, 2, 2 and 4.
+- AI tools: I used an AI assistant to help write the gameplay code, the scoring function and the Postman folder, and to read results. I ran every command myself and I read each file so I can explain it.
 
 ## M4 · Automated tests and server preparation
 

@@ -105,3 +105,11 @@ Every demo account uses the password `Password123!`. They exist only on your own
 | 2099-0001 | HOST |
 | 2099-0002 to 2099-0006 | PLAYER |
 | 2099-0008 | ADMIN |
+
+## Scoring
+
+Each question has 20 seconds. The server measures the time, never the client.
+A correct answer scores `round(points x (1 - elapsed / (2 x 20 s)))`, where `points` is the question's own value.
+A correct answer at 0 s earns full points, one at 20 s earns half, and a wrong or late answer earns 0.
+A late answer is still saved, so it counts toward completing the game.
+Equal scores share a rank (1, 2, 2, 4). A player has completed the game when they answered every question.

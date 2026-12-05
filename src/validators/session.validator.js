@@ -1,4 +1,4 @@
-const { body, param } = require('express-validator');
+const { body, param, query } = require('express-validator');
 
 // Hub Contract rule 5: a join code is six digits and does not start with 0.
 const codeParam = param('code')
@@ -12,10 +12,23 @@ const createRules = [
     .toInt(),
 ];
 
+// PATCH sends exactly one thing: a new status, or the next question number.
 const statusRules = [
   codeParam,
-  body('status')
+  body('status').optional()
     .isIn(['active', 'completed']).withMessage('status must be active or completed'),
+  body('current_position').optional()
+    .isInt({ min: 1 }).withMessage('current_position must be a positive whole number')
+    .toInt(),
+  body().custom((value) => {
+    const sent = value || {};
+    const hasStatus = sent.status !== undefined;
+    const hasPosition = sent.current_position !== undefined;
+    if (hasStatus === hasPosition) {
+      throw new Error('send exactly one of: status, current_position');
+    }
+    return true;
+  }),
 ];
 
 const joinRules = [
@@ -29,4 +42,9 @@ const joinRules = [
     .isLength({ min: 2, max: 24 }).withMessage('nickname must be 2 to 24 characters long'),
 ];
 
-module.exports = { codeParam, createRules, statusRules, joinRules };
+const leaderboardRules = [
+  codeParam,
+  query('limit').optional().isInt({ min: 1, max: 50 }).withMessage('limit must be 1 to 50').toInt(),
+];
+
+module.exports = { codeParam, createRules, statusRules, joinRules, leaderboardRules };

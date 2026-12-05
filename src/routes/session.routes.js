@@ -2,6 +2,7 @@ const { Router } = require('express');
 const sessionController = require('../controllers/session.controller');
 const playerController = require('../controllers/player.controller');
 const answerController = require('../controllers/answer.controller');
+const gameplayController = require('../controllers/gameplay.controller');
 const rules = require('../validators/session.validator');
 const answerRules = require('../validators/answer.validator');
 const validate = require('../middlewares/validate');
@@ -17,7 +18,9 @@ router.patch('/:code', requireUser('HOST'), rules.statusRules, validate, session
 router.post('/:code/players', requireUser(), rules.joinRules, validate, playerController.join);
 router.get('/:code/players', rules.codeParam, validate, playerController.list);
 
-// Answers belong to a session too.
+// Gameplay: the current question, answers, and the leaderboard.
+router.get('/:code/question', requireUser(), rules.codeParam, validate, gameplayController.question);
 router.post('/:code/answers', requireUser(), answerRules.answerRules, validate, answerController.submit);
+router.get('/:code/leaderboard', rules.leaderboardRules, validate, gameplayController.leaderboard);
 
 module.exports = router;

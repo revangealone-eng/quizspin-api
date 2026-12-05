@@ -1,5 +1,6 @@
 const sessionRepository = require('../repositories/session.repository');
 const questionSetRepository = require('../repositories/question-set.repository');
+const questionRepository = require('../repositories/question.repository');
 const { constraintOf } = require('../errors/db-errors');
 const { notFound, forbidden, conflict } = require('../errors/app-error');
 
@@ -56,21 +57,50 @@ function get(code) {
   return findOrFail(code);
 }
 
-// Rule: only the host of that game may change its status, and only to an allowed next status.
-async function changeStatus(code, status, user) {
+// Rule: only the next question may follow, and never after the last one.
+async function moveToQuestion(session, position) {
+  if (session.status !== 'active') {
+    throw conflict('SESSION_NOT_ACTIVE', `A ${session.status} game has no current question.`);
+  }
+  const total = await questionRepository.countBySet(session.question_set_id);
+  if (session.current_position >= total) {
+    throw conflict('NO_MORE_QUESTIONS', 'This was the last question. Close the game.');
+  }
+  if (position !== session.current_position + 1) {
+    throw conflict('NOT_NEXT_QUESTION', `The next question is number ${session.current_position + 1}.`);
+  }
+  return sessionRepository.update(session, { current_position: position, question_started_at: new Date() });
+}
+
+// Rule: only the host of that game may change it, and only to an allowed next step.
+async function changeStatus(code, changes, user) {
   const session = await findOrFail(code);
   const hostId = await hostIdOf(session);
   if (hostId !== user.user_id) {
     throw forbidden('This game belongs to another host.');
   }
+
+  if (changes.current_position !== undefined) {
+    return moveToQuestion(session, changes.current_position);
+  }
+
+  const { status } = changes;
   if (!NEXT_STATUS[session.status].includes(status)) {
     throw conflict('INVALID_STATUS_CHANGE', `A ${session.status} game cannot become ${status}.`);
   }
 
-  const changes = { status };
-  if (status === 'active') changes.started_at = new Date();
-  if (status === 'completed') changes.ended_at = new Date();
-  return sessionRepository.update(session, changes);
+  const update = { status };
+  if (status === 'active') {
+    if ((await questionRepository.countBySet(session.question_set_id)) === 0) {
+      throw conflict('NO_QUESTIONS', 'This question set has no questions yet.');
+    }
+    const now = new Date();
+    update.started_at = now;
+    update.current_position = 1;
+    update.question_started_at = now;
+  }
+  if (status === 'completed') update.ended_at = new Date();
+  return sessionRepository.update(session, update);
 }
 
 module.exports = { findOrFail, create, get, changeStatus };
