@@ -16,6 +16,12 @@ const settings = {
   pool: { max: 10, min: 0, idle: 10000 },
 };
 
+// On a server, one connection address replaces the five separate values.
+if (env.databaseUrl) settings.url = env.databaseUrl;
+if (env.dbSsl) {
+  settings.dialectOptions = { ssl: { require: true, rejectUnauthorized: false } };
+}
+
 module.exports = {
   development: settings,
   test: settings,
