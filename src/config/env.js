@@ -1,12 +1,11 @@
 // Loads .env once and fails fast when a required key is missing.
 require('dotenv').config({ quiet: true });
 
+// On Render there is ONE address (DATABASE_URL). On your computer there are five DB_ keys.
+const usingUrl = Boolean(process.env.DATABASE_URL);
+
 const REQUIRED = [
-  'DB_HOST',
-  'DB_PORT',
-  'DB_NAME',
-  'DB_USER',
-  'DB_PASSWORD',
+  ...(usingUrl ? [] : ['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD']),
   'HUB_API_KEY',
   'JWT_SECRET',
   'CORS_ORIGINS',
@@ -30,6 +29,8 @@ module.exports = {
   },
   bcryptRounds: Number(process.env.BCRYPT_ROUNDS) || 10,
   corsOrigins: process.env.CORS_ORIGINS.split(',').map((origin) => origin.trim()),
+  databaseUrl: process.env.DATABASE_URL || null,
+  dbSsl: process.env.DB_SSL === 'true',
   db: {
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT),
