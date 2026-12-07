@@ -113,3 +113,10 @@ A correct answer scores `round(points x (1 - elapsed / (2 x 20 s)))`, where `poi
 A correct answer at 0 s earns full points, one at 20 s earns half, and a wrong or late answer earns 0.
 A late answer is still saved, so it counts toward completing the game.
 Equal scores share a rank (1, 2, 2, 4). A player has completed the game when they answered every question.
+
+## How to run the tests
+
+Run npm test for all tests, or npm run test:coverage for all tests and a coverage report.
+
+The tests use their own database, <DB_NAME>_test, rebuilt from the migrations and seed data on every run, so your own data is never touched. Unit tests (tests/unit) replace the repositories with fakes. HTTP tests (tests/api) send real requests through every layer with supertest.
+
