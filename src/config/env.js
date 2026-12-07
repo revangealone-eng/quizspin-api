@@ -19,8 +19,10 @@ if (missing.length > 0) {
   );
 }
 
+const nodeEnv = process.env.NODE_ENV || 'development';
+
 module.exports = {
-  nodeEnv: process.env.NODE_ENV || 'development',
+  nodeEnv,
   port: Number(process.env.PORT) || 3001,
   hubApiKey: process.env.HUB_API_KEY,
   jwt: {
@@ -34,7 +36,8 @@ module.exports = {
   db: {
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT),
-    name: process.env.DB_NAME,
+    // Tests use their own database, so your own data is never touched.
+    name: nodeEnv === 'test' ? `${process.env.DB_NAME}_test` : process.env.DB_NAME,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
   },
