@@ -41,6 +41,16 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - AI tools: I used an AI assistant to help write the gameplay code, the scoring function and the Postman folder, and to read results. I ran every command myself and I read each file so I can explain it.
 
 ## M4 · Automated tests and server preparation
+- Dates worked: Dec 6 to Dec 7, 2026 · Time spent: 4 hours
+- Goal: Get the API ready to run on a server, and prove with automatic tests that it works.
+- What I built: helmet, cors and trust proxy in app.js; DATABASE_URL and DB_SSL support in env.js, database.js and models/index.js; a start:render script; render.yaml with my own names and no secret values; a rehearsal of a production start on an empty database; and 49 Jest tests (unit tests with jest.mock and HTTP tests with supertest) with 82.73% line coverage.
+- Evidence: https://github.com/revangealone-eng/quizspin-api/pull/7 · https://github.com/revangealone-eng/quizspin-api/pull/8 · fcf682e · 0bb4c85 · cd708b7
+- Problem I hit: Two things. First, after my production rehearsal worked, I saw that render.yaml still had a leftover block with the CHANGE-ME names, so Render would have deployed a wrong name. Second, psql was not recognized on my computer, so I could not create the throwaway rehearsal database the usual way.
+- How I solved it: For the first, I replaced the whole file with the correct version and searched it for the word CHANGE to make sure nothing was left, then pushed the fix. For the second, I used a short Node script with the pg package, reading my database settings from .env, to create and later drop the database quizspin_rehearsal.
+- Decision I made and why: The server uses one DATABASE_URL instead of five DB_ keys, because that is what Render gives. sequelize-cli moved to dependencies because Render installs without devDependencies. No seeders run on the server, because the demo password would open real accounts. The tests use their own database, my database name plus _test, so running them never deletes my own data. The cost is that the first test run is slower, because it rebuilds that database.
+- Changes to my design set: No table changed. env.js has new optional settings (DATABASE_URL, DB_SSL), and the README has a new section on how to run the tests.
+- What I would explain to a classmate: A unit test checks one function alone, with fake repositories, so it is fast and precise. An HTTP test sends a real request through every layer to a test database. CORS only tells browsers which pages may read the answers. curl and Postman ignore it, so it does not protect /results. The Hub key does.
+- AI tools: I used an AI assistant to help write the server settings, the tests and the rehearsal steps, and to read results. I ran every command myself and I read each file so I can explain it.
 
 ## M5 · API documentation and deployment
 
