@@ -120,3 +120,9 @@ Run npm test for all tests, or npm run test:coverage for all tests and a coverag
 
 The tests use their own database, <DB_NAME>_test, rebuilt from the migrations and seed data on every run, so your own data is never touched. Unit tests (tests/unit) replace the repositories with fakes. HTTP tests (tests/api) send real requests through every layer with supertest.
 
+
+Live API: https://quizspin-api-revan.onrender.com/api/v1
+
+
+API docs: https://quizspin-api-revan.onrender.com/api/v1/docs/
+
