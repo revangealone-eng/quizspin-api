@@ -9,6 +9,8 @@
     "dev": "node --watch src/server.js",
     "test": "jest --runInBand",
     "test:coverage": "jest --runInBand --coverage",
+    "docs:dictionary": "node scripts/make-data-dictionary.js",
+    "docs:api": "node scripts/make-api-reference.js",
     "db:create": "sequelize-cli db:create",
     "db:migrate": "sequelize-cli db:migrate",
     "db:migrate:status": "sequelize-cli db:migrate:status",
