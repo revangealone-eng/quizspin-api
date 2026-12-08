@@ -53,6 +53,16 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - AI tools: I used an AI assistant to help write the server settings, the tests and the rehearsal steps, and to read results. I ran every command myself and I read each file so I can explain it.
 
 ## M5 · API documentation and deployment
+- Dates worked: Dec 7 to Dec 8, 2026 · Time spent: 5 hours
+- Goal: Document every endpoint so anyone can try the API, and put the API live on the internet.
+- What I built: a full OpenAPI 3 document in src/docs/openapi.yaml with 26 operations, reusable schemas and error responses, and the bearerAuth and hubKey security schemes; the docs routes mounted before the login check so /openapi.json and /docs are public; the docs test switched on; a deployment on Render from render.yaml (a free web service and a free PostgreSQL database); and the Live API line in the README.
+- Evidence: https://github.com/revangealone-eng/quizspin-api/pull/10 · https://github.com/revangealone-eng/quizspin-api/pull/11 · 9035395 · 5a7d7ca
+- Problem I hit: The first deploy on Render failed. The build passed, but the server exited with status 1 right after starting. The red line "9 vulnerabilities" in the log looked like the error, but it was only an npm warning.
+- How I solved it: I scrolled to the end of the log and found the real message: create-admin failed because ADMIN_PASSWORD must be at least 12 characters long. My password had only 10. I changed it in the service's Environment tab, saved, and Render redeployed. The log then showed the migrations, the admin being created, and the server listening, and /health answered with the database up.
+- Decision I made and why: The docs are written by hand and read once when the API starts, so the version number comes from package.json. The docs routes are public, so anyone can read them, but protected endpoints still need Authorize with a token. No secret is written in render.yaml. The Hub key, the admin ID and the admin password are typed into Render. The cost is that I must keep them in my own notes.
+- Changes to my design set: No table changed. The endpoint table now matches the OpenAPI document. The free Render database was created on Dec 8, 2026 and expires 30 days later.
+- What I would explain to a classmate: OpenAPI describes every path and verb with its parameters, request body and every response it can give, and Swagger UI turns that into a page where I can click Authorize and try an endpoint. On Render, the free service sleeps after 15 minutes without requests and takes about a minute to wake, so I open /health before showing the API.
+- AI tools: I used an AI assistant to help write the OpenAPI document and to read the deploy log and the check results. I tried the docs myself in Swagger UI, ran every command myself, and I read each file so I can explain it.
 
 ## M6 · The SE1 portfolio and the release
 
