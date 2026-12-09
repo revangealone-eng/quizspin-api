@@ -126,3 +126,14 @@ Live API: https://quizspin-api-revan.onrender.com/api/v1
 
 API docs: https://quizspin-api-revan.onrender.com/api/v1/docs/
 
+
+## Documentation
+
+- [Technical specification](docs/technical-spec.md)
+- [User guide](docs/user-guide.md)
+- [SE2 handoff](docs/se2-handoff.md)
+- [Data dictionary](docs/data-dictionary.md)
+- [API reference](docs/api-reference.md)
+- [Diagrams](docs/diagrams/)
+- [Development journey](docs/development-journey.md)
+- [Changelog](CHANGELOG.md)
