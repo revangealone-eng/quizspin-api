@@ -65,5 +65,15 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - AI tools: I used an AI assistant to help write the OpenAPI document and to read the deploy log and the check results. I tried the docs myself in Swagger UI, ran every command myself, and I read each file so I can explain it.
 
 ## M6 · The SE1 portfolio and the release
+- Dates worked: Dec 8 to Dec 9, 2026 · Time spent: 6 hours
+- Goal: Document the system as built, and release version 1.0.0.
+- What I built: docs/technical-spec.md, docs/user-guide.md, docs/se2-handoff.md, the generated data dictionary and API reference, six diagrams in docs/diagrams/ (use case, class, sequence, activity, ERD, architecture), CHANGELOG.md, and an updated README with the check badge, the endpoint table and a "Deploying to Render" section. I tagged v1.0.0 and published a GitHub release.
+- Evidence: https://github.com/revangealone-eng/quizspin-api/pull/13 · cb625e8 · f11cadf · 89c8633
+- Problem I hit: My six diagram files were saved as erd.png.png, activity.png.png and so on, because the extension was added twice, so the check could not find the exact names. My README also still described a wheel, Hub Contract v1.2 and X-Demo-User, which no longer matched my API.
+- How I solved it: I listed the folder with Get-ChildItem, saw the doubled extension, and renamed the files with Rename-Item. Then I ran npm run check and line O turned green. I re-read my README against my technical spec and fixed the wheel line, the contract version and the login instructions.
+- Decision I made and why: I wrote the late-answer rule and the frozen question sets into my documented decisions. The cost is that a host must copy a set to fix a typo, but finished games stay true to the questions that were played.
+- Changes to my design set: The Week 6 diagrams showed a wheel and no login, so I redrew all six to match the code.
+- What I would explain to a classmate: Documentation must describe the system as built. If the README and the code disagree, the reader cannot trust either one.
+- AI tools: I used an AI assistant to help draft the documents and the Mermaid diagram text. I ran every command myself and I read each file so I can explain it.
 
 ## M7 · The Test Report
