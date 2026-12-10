@@ -7,7 +7,7 @@ module.exports = {
   name: 'Quizspin',            // the name players will see
   team: 'Group 7 (3-1)',            // your group's name and section, for example Bookworms (3-1)
   developer: 'revangealone-eng',       // YOUR GitHub username: this build is yours
-  description: 'Players spin a wheel to get a question category, answer the question correctly, and earn points to win.',     // one sentence about how the game is played
+  description: 'Players join with a six-digit code and answer timed questions for points.',     // one sentence about how the game is played     // one sentence about how the game is played    // one sentence about how the game is played
   min_players: 1,               // change to the limits your game is designed for
   max_players: 30,
   version: pkg.version,         // read from package.json, do not edit here
