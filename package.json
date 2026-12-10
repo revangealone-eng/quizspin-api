@@ -1,6 +1,6 @@
 {
   "name": "quizspin-api",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A quiz game where players spin a wheel and answer questions to score points.",
   "main": "src/server.js",
   "scripts": {
@@ -24,7 +24,10 @@
   "jest": {
     "testEnvironment": "node",
     "globalSetup": "./tests/setup/global-setup.js",
-    "collectCoverageFrom": ["src/**/*.js", "!src/server.js"]
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/server.js"
+    ]
   },
   "engines": {
     "node": ">=22"

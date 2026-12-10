@@ -2,6 +2,9 @@
 
 All notable changes, newest first.
 
+## 1.0.1 (Week 17): game description fix
+- Fixed the /game-info description, which still said players spin a wheel. It now describes the real game.
+
 ## 1.0.0 (Weeks 15 to 16): SE1 final release
 - Added OpenAPI documentation with Swagger UI at /docs/ (26 operations, each with a summary and responses).
 - Deployed the API live on Render from render.yaml, with a free PostgreSQL database.
