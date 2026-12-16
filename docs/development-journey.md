@@ -77,3 +77,13 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - AI tools: I used an AI assistant to help draft the documents and the Mermaid diagram text. I ran every command myself and I read each file so I can explain it.
 
 ## M7 · The Test Report
+- Dates worked: Dec 9 to Dec 15, 2026 · Time spent: 10 hours
+- Goal: Prove with eight testing tools that my API works, and fix what the tests find.
+- What I built: docs/test-report.pdf (eleven sections), a release v1.0.1 that fixes the /game-info description, and a live game played on Render (game 976161, scores 90 and 80, ranks 1 and 2).
+- Evidence: https://github.com/revangealone-eng/quizspin-api/pull/NUMBER · 8fcfd41 · 1df598f · 00e3695
+- Problem I hit: Testing from outside found that the live /game-info still said players spin a wheel, which my API does not have. My first test runs also failed because of how I ran them: the Postman Accounts folder alone had no tokens (401), newman with --working-dir could not find the upload files (400), and newman against a stopped server gave ECONNREFUSED.
+- How I solved it: I changed the description, bumped the version to 1.0.1, tagged and released it. For the test runs I ran the whole collection, ran newman from the project root, and checked /health before every run.
+- Decision I made and why: I released v1.0.1 instead of only noting the fix, because the guide says a later fix gets a new PATCH version. The cost is that I had to re-run my checks and repeat some screenshots on the new build.
+- Changes to my design set: none. The Swagger documentation already matched the API.
+- What I would explain to a classmate: A test proves something only for what it ran. My coverage is 84.29 % of lines but only 60.86 % of branches, so many error paths never ran in Jest, and I still need the Postman collection and tests from outside to catch what the unit tests miss.
+- AI tools: I used an AI assistant to help draft the test report and to read test output. I ran every command and every request myself, took every screenshot from my own screen, and I read the whole report so I can explain it.
