@@ -80,7 +80,7 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - Dates worked: Dec 9 to Dec 15, 2026 · Time spent: 10 hours
 - Goal: Prove with eight testing tools that my API works, and fix what the tests find.
 - What I built: docs/test-report.pdf (eleven sections), a release v1.0.1 that fixes the /game-info description, and a live game played on Render (game 976161, scores 90 and 80, ranks 1 and 2).
-- Evidence: https://github.com/revangealone-eng/quizspin-api/pull/NUMBER · 8fcfd41 · 1df598f · 00e3695
+- Evidence: https://github.com/revangealone-eng/quizspin-api/pull/17 · 8fcfd41 · 1df598f · 00e3695
 - Problem I hit: Testing from outside found that the live /game-info still said players spin a wheel, which my API does not have. My first test runs also failed because of how I ran them: the Postman Accounts folder alone had no tokens (401), newman with --working-dir could not find the upload files (400), and newman against a stopped server gave ECONNREFUSED.
 - How I solved it: I changed the description, bumped the version to 1.0.1, tagged and released it. For the test runs I ran the whole collection, ran newman from the project root, and checked /health before every run.
 - Decision I made and why: I released v1.0.1 instead of only noting the fix, because the guide says a later fix gets a new PATCH version. The cost is that I had to re-run my checks and repeat some screenshots on the new build.
